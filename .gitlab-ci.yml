@@ -53,7 +53,7 @@ Build:
   extends:
     - .mvn.cache
   script:
-    - ./mvnw clean package shade:shade -DskipTests=true -Djacoco.skip=true
+    - ./mvnw clean package -DskipTests=true -Djacoco.skip=true
   artifacts:
     paths:
       - target/project-1.0.jar
