@@ -6,7 +6,6 @@ import academy.maze.generators.DFSGenerator;
 import academy.maze.generators.PrimGenerator;
 import academy.maze.util.MazeFileService;
 import academy.maze.util.MazeRenderer;
-import java.nio.file.Paths;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 
@@ -56,7 +55,7 @@ public class GenerateCommand implements Runnable {
             // Вывод или сохранение результата
             if (outputPath != null && !outputPath.isEmpty()) {
                 MazeFileService fileService = new MazeFileService();
-                fileService.writeMaze(maze, Paths.get(outputPath));
+                fileService.writeMaze(maze, java.nio.file.Path.of(outputPath));
                 System.out.println("Maze generated and saved to: " + outputPath);
             } else {
                 MazeRenderer renderer = new MazeRenderer();

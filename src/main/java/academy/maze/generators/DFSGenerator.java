@@ -1,52 +1,29 @@
 package academy.maze.generators;
 
-import academy.maze.Generator;
 import academy.maze.dto.CellType;
-import academy.maze.dto.Maze;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Random;
 
 /**
  * Генератор лабиринта с использованием алгоритма поиска в глубину (DFS). Создает лабиринт путем рекурсивного обхода в
  * глубину с случайным выбором направлений.
  */
-public class DFSGenerator implements Generator {
+public class DFSGenerator extends AbstractMazeGenerator {
     private static final int[][] DIRECTIONS = {{0, 2}, {2, 0}, {0, -2}, {-2, 0}};
-    private final Random random;
 
     public DFSGenerator() {
-        this.random = new Random();
+        super();
     }
 
     public DFSGenerator(long seed) {
-        this.random = new Random(seed);
+        super(seed);
     }
 
     @Override
-    public Maze generate(int width, int height) {
-        if (width < 1 || height < 1) {
-            throw new IllegalArgumentException("Width and height must be at least 1");
-        }
-
-        // Преобразуем размеры в нечетные числа для правильной генерации
-        int actualWidth = width * 2 + 1;
-        int actualHeight = height * 2 + 1;
-
-        CellType[][] cells = new CellType[actualHeight][actualWidth];
-
-        // Инициализируем все ячейки как стены
-        for (int y = 0; y < actualHeight; y++) {
-            for (int x = 0; x < actualWidth; x++) {
-                cells[y][x] = CellType.WALL;
-            }
-        }
-
+    protected void generateMaze(CellType[][] cells, int width, int height) {
         // Начинаем генерацию с позиции (1,1)
         dfs(cells, 1, 1);
-
-        return new Maze(cells);
     }
 
     private void dfs(CellType[][] cells, int x, int y) {

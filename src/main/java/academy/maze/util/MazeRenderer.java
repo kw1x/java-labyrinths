@@ -52,9 +52,9 @@ public class MazeRenderer {
 
                 // Определяем символ для текущей ячейки
                 char symbol;
-                if (start != null && current.equals(start)) {
+                if (start != null && start.equals(current)) {
                     symbol = START_CHAR;
-                } else if (end != null && current.equals(end)) {
+                } else if (end != null && end.equals(current)) {
                     symbol = END_CHAR;
                 } else if (pathPoints.contains(current)) {
                     symbol = SOLUTION_CHAR;

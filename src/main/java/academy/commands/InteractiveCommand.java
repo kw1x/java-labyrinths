@@ -11,14 +11,10 @@ import academy.maze.solvers.AStarSolver;
 import academy.maze.solvers.DijkstraSolver;
 import academy.maze.util.MazeFileService;
 import academy.maze.util.MazeRenderer;
-import java.nio.file.Paths;
 import java.util.Scanner;
 import picocli.CommandLine.Command;
 
-/**
- * Интерактивная команда с текстовым меню.
- * Позволяет пользователю работать с программой в интерактивном режиме.
- */
+/** Интерактивная команда с текстовым меню. Позволяет пользователю работать с программой в интерактивном режиме. */
 @Command(name = "interactive", description = "Run in interactive mode with text menu")
 public class InteractiveCommand implements Runnable {
     private final Scanner scanner = new Scanner(System.in);
@@ -68,14 +64,15 @@ public class InteractiveCommand implements Runnable {
         System.out.print("Ваш выбор (1-2): ");
         String algoChoice = scanner.nextLine().trim();
 
-        Generator generator = switch (algoChoice) {
-            case "1" -> new DFSGenerator();
-            case "2" -> new PrimGenerator();
-            default -> {
-                System.out.println("Неверный выбор, используется DFS");
-                yield new DFSGenerator();
-            }
-        };
+        Generator generator =
+                switch (algoChoice) {
+                    case "1" -> new DFSGenerator();
+                    case "2" -> new PrimGenerator();
+                    default -> {
+                        System.out.println("Неверный выбор, используется DFS");
+                        yield new DFSGenerator();
+                    }
+                };
 
         // Ввод размеров
         System.out.print("\nВведите ширину лабиринта (1-50): ");
@@ -102,7 +99,7 @@ public class InteractiveCommand implements Runnable {
                 if (filename.isEmpty()) {
                     filename = "maze.txt";
                 }
-                fileService.writeMaze(maze, Paths.get(filename));
+                fileService.writeMaze(maze, java.nio.file.Path.of(filename));
                 System.out.println("Лабиринт сохранен в файл: " + filename);
             }
         } catch (Exception e) {
@@ -126,7 +123,7 @@ public class InteractiveCommand implements Runnable {
         try {
             // Чтение лабиринта
             System.out.println("Загружаю лабиринт из файла...");
-            Maze maze = fileService.readMaze(Paths.get(filename));
+            Maze maze = fileService.readMaze(java.nio.file.Path.of(filename));
             int width = maze.cells()[0].length;
             int height = maze.cells().length;
             System.out.println("Лабиринт загружен! Размер: " + width + "x" + height + "\n");
@@ -142,14 +139,15 @@ public class InteractiveCommand implements Runnable {
             System.out.print("Ваш выбор (1-2): ");
             String algoChoice = scanner.nextLine().trim();
 
-            Solver solver = switch (algoChoice) {
-                case "1" -> new AStarSolver();
-                case "2" -> new DijkstraSolver();
-                default -> {
-                    System.out.println("Неверный выбор, используется A*");
-                    yield new AStarSolver();
-                }
-            };
+            Solver solver =
+                    switch (algoChoice) {
+                        case "1" -> new AStarSolver();
+                        case "2" -> new DijkstraSolver();
+                        default -> {
+                            System.out.println("Неверный выбор, используется A*");
+                            yield new AStarSolver();
+                        }
+                    };
 
             // Ввод координат
             System.out.println("\nВведите координаты начальной точки:");
@@ -189,7 +187,7 @@ public class InteractiveCommand implements Runnable {
                     if (outFilename.isEmpty()) {
                         outFilename = "solution.txt";
                     }
-                    fileService.writeMazeWithSolution(maze, path, start, end, Paths.get(outFilename));
+                    fileService.writeMazeWithSolution(maze, path, start, end, java.nio.file.Path.of(outFilename));
                     System.out.println("Решение сохранено в файл: " + outFilename);
                 }
             }

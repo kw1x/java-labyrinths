@@ -1,8 +1,6 @@
 package academy.maze.solvers;
 
-import academy.maze.Solver;
 import academy.maze.dto.CellType;
-import academy.maze.dto.Maze;
 import academy.maze.dto.Path;
 import academy.maze.dto.Point;
 import java.util.ArrayList;
@@ -14,22 +12,10 @@ import java.util.Map;
 import java.util.PriorityQueue;
 
 /** Решатель лабиринта с использованием алгоритма Дейкстры. Находит кратчайший путь между двумя точками в лабиринте. */
-public class DijkstraSolver implements Solver {
-    private static final int[][] DIRECTIONS = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
+public class DijkstraSolver extends AbstractMazeSolver {
 
     @Override
-    public Path solve(Maze maze, Point start, Point end) {
-        CellType[][] cells = maze.cells();
-
-        // Валидация входных данных
-        if (!isValid(cells, start) || !isValid(cells, end)) {
-            return new Path(new Point[0]);
-        }
-
-        if (cells[start.y()][start.x()] == CellType.WALL || cells[end.y()][end.x()] == CellType.WALL) {
-            return new Path(new Point[0]);
-        }
-
+    protected Path findPath(CellType[][] cells, Point start, Point end) {
         // Приоритетная очередь для Дейкстры
         PriorityQueue<Node> queue = new PriorityQueue<>(Comparator.comparingDouble(node -> node.distance));
 
@@ -77,11 +63,7 @@ public class DijkstraSolver implements Solver {
         }
 
         // Путь не найден
-        return new Path(new Point[0]);
-    }
-
-    private boolean isValid(CellType[][] cells, Point point) {
-        return point.y() >= 0 && point.y() < cells.length && point.x() >= 0 && point.x() < cells[0].length;
+        return EMPTY_PATH;
     }
 
     private Path reconstructPath(Map<Point, Point> previous, Point current) {

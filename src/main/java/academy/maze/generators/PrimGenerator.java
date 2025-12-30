@@ -1,47 +1,26 @@
 package academy.maze.generators;
 
-import academy.maze.Generator;
 import academy.maze.dto.CellType;
-import academy.maze.dto.Maze;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 
 /**
  * Генератор лабиринта с использованием алгоритма Прима. Создает лабиринт путем постепенного добавления ячеек из списка
  * стен-границ.
  */
-public class PrimGenerator implements Generator {
+public class PrimGenerator extends AbstractMazeGenerator {
     private static final int[][] DIRECTIONS = {{0, 2}, {2, 0}, {0, -2}, {-2, 0}};
-    private final Random random;
 
     public PrimGenerator() {
-        this.random = new Random();
+        super();
     }
 
     public PrimGenerator(long seed) {
-        this.random = new Random(seed);
+        super(seed);
     }
 
     @Override
-    public Maze generate(int width, int height) {
-        if (width < 1 || height < 1) {
-            throw new IllegalArgumentException("Width and height must be at least 1");
-        }
-
-        // Преобразуем размеры в нечетные числа для правильной генерации
-        int actualWidth = width * 2 + 1;
-        int actualHeight = height * 2 + 1;
-
-        CellType[][] cells = new CellType[actualHeight][actualWidth];
-
-        // Инициализируем все ячейки как стены
-        for (int y = 0; y < actualHeight; y++) {
-            for (int x = 0; x < actualWidth; x++) {
-                cells[y][x] = CellType.WALL;
-            }
-        }
-
+    protected void generateMaze(CellType[][] cells, int width, int height) {
         // Список стен-границ
         List<Wall> walls = new ArrayList<>();
 
@@ -83,8 +62,6 @@ public class PrimGenerator implements Generator {
                 }
             }
         }
-
-        return new Maze(cells);
     }
 
     private void addWalls(List<Wall> walls, CellType[][] cells, int x, int y) {

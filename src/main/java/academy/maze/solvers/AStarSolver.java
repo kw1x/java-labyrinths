@@ -1,8 +1,6 @@
 package academy.maze.solvers;
 
-import academy.maze.Solver;
 import academy.maze.dto.CellType;
-import academy.maze.dto.Maze;
 import academy.maze.dto.Path;
 import academy.maze.dto.Point;
 import java.util.ArrayList;
@@ -17,22 +15,10 @@ import java.util.PriorityQueue;
  * Решатель лабиринта с использованием алгоритма A* (A-star). Использует эвристическую функцию (манхэттенское
  * расстояние) для оптимизации поиска.
  */
-public class AStarSolver implements Solver {
-    private static final int[][] DIRECTIONS = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
+public class AStarSolver extends AbstractMazeSolver {
 
     @Override
-    public Path solve(Maze maze, Point start, Point end) {
-        CellType[][] cells = maze.cells();
-
-        // Валидация входных данных
-        if (!isValid(cells, start) || !isValid(cells, end)) {
-            return new Path(new Point[0]);
-        }
-
-        if (cells[start.y()][start.x()] == CellType.WALL || cells[end.y()][end.x()] == CellType.WALL) {
-            return new Path(new Point[0]);
-        }
-
+    protected Path findPath(CellType[][] cells, Point start, Point end) {
         // Приоритетная очередь для A*
         PriorityQueue<Node> openSet = new PriorityQueue<>(Comparator.comparingDouble(node -> node.fScore));
 
@@ -76,16 +62,12 @@ public class AStarSolver implements Solver {
         }
 
         // Путь не найден
-        return new Path(new Point[0]);
+        return EMPTY_PATH;
     }
 
     private double heuristic(Point a, Point b) {
         // Манхэттенское расстояние
         return Math.abs(a.x() - b.x()) + Math.abs(a.y() - b.y());
-    }
-
-    private boolean isValid(CellType[][] cells, Point point) {
-        return point.y() >= 0 && point.y() < cells.length && point.x() >= 0 && point.x() < cells[0].length;
     }
 
     private Path reconstructPath(Map<Point, Point> cameFrom, Point current) {

@@ -8,7 +8,6 @@ import academy.maze.solvers.AStarSolver;
 import academy.maze.solvers.DijkstraSolver;
 import academy.maze.util.MazeFileService;
 import academy.maze.util.MazeRenderer;
-import java.nio.file.Paths;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 
@@ -50,7 +49,7 @@ public class SolveCommand implements Runnable {
         try {
             // Чтение лабиринта из файла
             MazeFileService fileService = new MazeFileService();
-            Maze maze = fileService.readMaze(Paths.get(filePath));
+            Maze maze = fileService.readMaze(java.nio.file.Path.of(filePath));
 
             // Парсинг точек старта и финиша
             Point start = parsePoint(startPoint);
@@ -75,7 +74,7 @@ public class SolveCommand implements Runnable {
 
             // Вывод или сохранение результата
             if (outputPath != null && !outputPath.isEmpty()) {
-                fileService.writeMazeWithSolution(maze, path, start, end, Paths.get(outputPath));
+                fileService.writeMazeWithSolution(maze, path, start, end, java.nio.file.Path.of(outputPath));
                 System.out.println("Solution saved to: " + outputPath);
             } else {
                 MazeRenderer renderer = new MazeRenderer();
