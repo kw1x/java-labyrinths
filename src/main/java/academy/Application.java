@@ -1,7 +1,6 @@
 package academy;
 
 import academy.commands.GenerateCommand;
-import academy.commands.InteractiveCommand;
 import academy.commands.SolveCommand;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
