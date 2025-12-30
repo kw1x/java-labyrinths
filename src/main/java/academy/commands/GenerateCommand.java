@@ -10,29 +10,29 @@ import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 
 /** Команда для генерации лабиринта. Поддерживает алгоритмы DFS и Prim для генерации. */
-@Command(name = "generate", description = "Generate a maze")
+@Command(name = "generate", description = "Generate a maze with specified algorithm and dimensions.")
 public class GenerateCommand implements Runnable {
 
     @Option(
-            names = {"--algorithm"},
+            names = {"-a", "--algorithm"},
             description = "Generation algorithm: dfs or prim",
             required = true)
     private String algorithm;
 
     @Option(
-            names = {"--width"},
+            names = {"-w", "--width"},
             description = "Maze width",
             required = true)
     private int width;
 
     @Option(
-            names = {"--height"},
+            names = {"-h", "--height"},
             description = "Maze height",
             required = true)
     private int height;
 
     @Option(
-            names = {"--output"},
+            names = {"-o", "--output"},
             description = "Output file path (optional, prints to console if not specified)")
     private String outputPath;
 

@@ -12,7 +12,7 @@ import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 
 /** Команда для решения лабиринта. Поддерживает алгоритмы A* и Dijkstra для поиска пути. */
-@Command(name = "solve", description = "Solve a maze")
+@Command(name = "solve", description = "Solve a maze with specified algorithm and points.")
 public class SolveCommand implements Runnable {
 
     @Option(
@@ -75,13 +75,12 @@ public class SolveCommand implements Runnable {
             // Вывод или сохранение результата
             if (outputPath != null && !outputPath.isEmpty()) {
                 fileService.writeMazeWithSolution(maze, path, start, end, java.nio.file.Path.of(outputPath));
-                System.out.println("Solution saved to: " + outputPath);
             } else {
                 MazeRenderer renderer = new MazeRenderer();
                 System.out.print(renderer.render(maze, path, start, end));
             }
         } catch (IllegalArgumentException e) {
-            System.err.println("Error: " + e.getMessage());
+            System.err.println(e.getMessage());
             System.exit(1);
         } catch (Exception e) {
             System.err.println("Error solving maze: " + e.getMessage());
@@ -93,7 +92,7 @@ public class SolveCommand implements Runnable {
         try {
             String[] parts = pointStr.split(",");
             if (parts.length != 2) {
-                throw new IllegalArgumentException("Invalid point format: " + pointStr + ". Expected format: x,y");
+                throw new IllegalArgumentException("Invalid point format: " + pointStr + ", expected format: x,y");
             }
             int x = Integer.parseInt(parts[0].trim());
             int y = Integer.parseInt(parts[1].trim());
