@@ -9,15 +9,18 @@ image: maven:3.9.11-eclipse-temurin-24-noble
 .docker:
   variables:
     DOCKER_HOST: tcp://docker:2376
+    DOCKER_TLS_CERTDIR: "/certs"
     DOCKER_TLS_VERIFY: 1
-    DOCKER_CERT_PATH: "/certs/client"
+    DOCKER_CERT_PATH: "$DOCKER_TLS_CERTDIR/client"
   image: docker
   tags:
     - dind
   services:
-    - name: docker:dind
+    - name: docker:29.0.1-dind
       alias: docker
+      command: ["--tls=true"]
   before_script:
+    - until docker info; do sleep 1; done
     - echo "$CI_JOB_TOKEN" | docker login gitlab.education.tbank.ru:443 -u gitlab-ci-token --password-stdin
 
 variables:
@@ -53,7 +56,7 @@ Build:
   extends:
     - .mvn.cache
   script:
-    - ./mvnw clean package shade:shade -DskipTests=true -Djacoco.skip=true
+    - ./mvnw clean package -DskipTests=true -Djacoco.skip=true
   artifacts:
     paths:
       - target/project-1.0.jar
